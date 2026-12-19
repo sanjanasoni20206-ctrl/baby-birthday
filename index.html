@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>PAVIN's 1st Birthday Invitation</title>
   <meta property="og:title" content="Pavin's 1st Birthday & First Lohri Celebration" />
-<meta property="og:description" content="Tap the card to open your special invitation!" />
-<meta property="og:image" content="C:\Users\RAHUL SONI\Desktop\Birthday_invitation\photos\Gemini_Generated_Image_710d07fc96f7d173.png" />
-<meta property="og:type" content="website" />
+  <meta property="og:description" content="Tap the card to open your special invitation!" />
+  <meta property="og:image" content="https://sanjansoni20206-ctrl.github.io/baby-birthday/photos/Gemini_Generated_Image_710d07fc96f7d173.png" />
+  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
@@ -774,7 +774,7 @@
     document.getElementById("cover-year").textContent = CONFIG.eventMonthYear.split(" ").pop();
     document.getElementById("baby-name").textContent = CONFIG.babyName;
     document.getElementById("parents-line").innerHTML = `Beloved son of<br/><strong>${CONFIG.fatherName} & ${CONFIG.motherName}</strong>`;
-    document.getElementById("hero-bg").style.backgroundImage = `url('${CONFIG.heroBackgroundPhoto}')`;
+    document.getElementById("hero-bg").style.backgroundImage = `url('${encodeURI(CONFIG.heroBackgroundPhoto)}')`;
     document.getElementById("event-day").textContent = CONFIG.eventDay;
     document.getElementById("event-date-num").textContent = CONFIG.eventDateNum;
     document.getElementById("event-month-year").textContent = CONFIG.eventMonthYear;
@@ -805,7 +805,7 @@
     CONFIG.photos.forEach(p => {
       photosTrack.innerHTML += `
         <div class="photo-card">
-          <img src="${p.src}" alt="${p.caption}" loading="lazy" />
+          <img src="${encodeURI(p.src)}" alt="${p.caption}" loading="lazy" />
           <div class="photo-caption">${p.caption}</div>
         </div>
       `;
@@ -820,7 +820,7 @@
     bookBtn.addEventListener("click", () => {
       bookBtn.classList.add("opening");
       musicBtn.style.display = "block";
-      music.play().catch(() => {});
+      music.play().then(() => { musicBtn.textContent = "♪"; }).catch(() => { musicBtn.textContent = "🔇"; });
 
       setTimeout(() => {
         coverScreen.classList.add("opened");
@@ -830,7 +830,7 @@
     });
 
     musicBtn.addEventListener("click", () => {
-      if (music.paused) { music.play(); musicBtn.textContent = "♪"; }
+      if (music.paused) { music.play().catch(() => {}); musicBtn.textContent = "♪"; }
       else { music.pause(); musicBtn.textContent = "🔇"; }
     });
 
